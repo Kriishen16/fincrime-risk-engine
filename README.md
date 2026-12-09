@@ -7,6 +7,14 @@ An end-to-end financial crime and risk triage prototype combining **SQL rolling 
 * **130** deterministic alerts triggered via SQL rolling-window rules (`2h` velocity, `1h` distinct counterparty fan-out, structuring thresholds, and high-risk jurisdictions).
 * **92 HIGH** and **38 MEDIUM** risk alerts prioritized via a hybrid scoring engine, capturing **66.7% (128/192)** of injected fraud cases while routing all escalated alerts to mandatory **HITL analyst sign-off**.
 
+* ## Dashboard Preview
+
+### Risk Triage Overview & Typology Breakdown
+![Dashboard Overview](dashboard-overview.png)
+
+### Investigator Triage Queue & Draft SAR Note (HITL Guardrail)
+![Investigator Triage Queue](dashboard-triage.png)
+
 ## Architecture & Workflow
 1. **Data Synthesis (`src/generate_data.py`)**: Generates realistic P2P/crypto transaction logs and injects behavioral fraud typologies.
 2. **SQL Rule Engine (`sql/risk_rules.sql`, `src/sql_rule_engine.py`)**: Executes CTEs and rolling time-window aggregations in SQLite to compute velocity metrics and deterministic rule hits.
